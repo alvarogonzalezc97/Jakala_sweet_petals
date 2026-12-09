@@ -26,10 +26,11 @@ Memoria del proyecto entre sesiones. Resume o elimina lo que ya no aporte.
 - 2026-12-09: Campo `allowScripts` en `package.json` (cypress aprobado) — npm 11+ bloquea los postinstall sin aprobación y sin eso falla la instalación limpia en CI.
 - 2026-12-09: ESLint con `defineConfig`/`globalIgnores` de `eslint/config` (Estilo Vite, sin storybook), no `tseslint.config()`.
 - 2026-12-09: Los commits llevan sufijo `(#N)` con el número de la incidencia (issue #1 del esqueleto). Sin PRs: proyecto en solitario, se commitea y se sube la rama.
+- 2026-12-09: `cypress-io/github-action@v7` — la v6 fallaba en CI con «Socket closed before the connection was established» en el wait-on (v6 deprecada en Node 20).
 
 ## Contexto activo
 
-- Rama `chore/skeleton` con el esqueleto del issue #1 «Create the project skeleton», commiteado y subido a origin.
+- Esqueleto del issue #1 «Create the project skeleton»: commiteado en `chore/skeleton`, fusionado a `main` (fast-forward) y subido.
 - Pendiente de spec: catálogo (listado, buscador, detalle), acceso a API en `src/api/`.
-- CI en `.github/workflows/ci.yml` (jobs `quality` y `e2e`): validar en el primer push real.
+- CI en `.github/workflows/ci.yml` (jobs `quality` y `e2e`): **validada en verde** en main el 2026-12-09.
 - `styles/` tiene tokens y base; los mixins se crearán cuando haya uso real (constitución: nada de abstracciones sin uso).
