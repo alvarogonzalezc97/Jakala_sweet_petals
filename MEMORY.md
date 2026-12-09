@@ -27,6 +27,7 @@ Memoria del proyecto entre sesiones. Resume o elimina lo que ya no aporte.
 - 2026-12-09: ESLint con `defineConfig`/`globalIgnores` de `eslint/config` (Estilo Vite, sin storybook), no `tseslint.config()`.
 - 2026-12-09: Los commits llevan sufijo `(#N)` con el número de la incidencia (issue #1 del esqueleto). Sin PRs: proyecto en solitario, se commitea y se sube la rama.
 - 2026-12-09: `cypress-io/github-action@v7` — la v6 fallaba en CI con «Socket closed before the connection was established» en el wait-on (v6 deprecada en Node 20).
+- 2026-12-09: Prettier `endOfLine: "auto"` — `core.autocrlf=true` convierte el working tree a CRLF en Windows y Prettier (LF) fallaba en local tras cada checkout.
 
 ## Contexto activo
 
