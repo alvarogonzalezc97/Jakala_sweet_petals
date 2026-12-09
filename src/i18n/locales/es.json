@@ -1,0 +1,9 @@
+{
+  "app": {
+    "title": "Dulces Pétalos",
+    "tagline": "Catálogo de productos"
+  },
+  "home": {
+    "welcome": "Bienvenido a la tienda"
+  }
+}

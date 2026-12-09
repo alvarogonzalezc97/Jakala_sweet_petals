@@ -1,0 +1,9 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-m);
+  min-height: 100vh;
+  padding: var(--spacing-l);
+  text-align: center;
+}
