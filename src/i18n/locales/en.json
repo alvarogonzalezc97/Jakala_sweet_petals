@@ -3,7 +3,31 @@
     "title": "Dulces Pétalos",
     "tagline": "Product catalogue"
   },
-  "home": {
-    "welcome": "Welcome to the shop"
+  "productsList": {
+    "searchPlaceholder": "Search our shop",
+    "searchLabel": "Search products"
+  },
+  "productCard": {
+    "viewDetails": "View details of {{name}}"
+  },
+  "states": {
+    "loading": "Loading products…",
+    "error": {
+      "title": "Something went wrong",
+      "description": "Products could not be loaded. Please try again later."
+    },
+    "empty": {
+      "title": "No products yet",
+      "description": "There are no products available right now."
+    },
+    "noResults": {
+      "title": "No results",
+      "description": "No products match “{{query}}”."
+    }
+  },
+  "header": {
+    "language": "Language",
+    "langEs": "Español",
+    "langEn": "English"
   }
 }

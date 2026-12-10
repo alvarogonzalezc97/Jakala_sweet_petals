@@ -3,7 +3,31 @@
     "title": "Dulces Pétalos",
     "tagline": "Catálogo de productos"
   },
-  "home": {
-    "welcome": "Bienvenido a la tienda"
+  "productsList": {
+    "searchPlaceholder": "Busca en nuestra tienda",
+    "searchLabel": "Buscar productos"
+  },
+  "productCard": {
+    "viewDetails": "Ver detalle de {{name}}"
+  },
+  "states": {
+    "loading": "Cargando productos…",
+    "error": {
+      "title": "Error al cargar",
+      "description": "No se pudieron cargar los productos. Inténtalo de nuevo más tarde."
+    },
+    "empty": {
+      "title": "No hay productos",
+      "description": "No hay productos disponibles en este momento."
+    },
+    "noResults": {
+      "title": "Sin resultados",
+      "description": "No hay productos que coincidan con «{{query}}»."
+    }
+  },
+  "header": {
+    "language": "Idioma",
+    "langEs": "Español",
+    "langEn": "English"
   }
 }
