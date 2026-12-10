@@ -1,0 +1,97 @@
+const products = [
+  {
+    id: '1',
+    name: 'Orquídea',
+    binomialName: 'Ophrys tenthredinifera',
+    price: 4.95,
+    imgUrl: 'https://example.com/ophrys.jpeg',
+    wateringsPerWeek: 1,
+    fertilizerType: 'phosphorus',
+    heightInCm: 30,
+  },
+  {
+    id: '2',
+    name: 'Rosa',
+    binomialName: 'Rosa canina',
+    price: 3.5,
+    imgUrl: 'https://example.com/rosa.jpeg',
+    wateringsPerWeek: 2,
+    fertilizerType: 'nitrogen',
+    heightInCm: 60,
+  },
+  {
+    id: '3',
+    name: 'Lirio',
+    binomialName: 'Lilium candidum',
+    price: 5.2,
+    imgUrl: 'https://example.com/lilium.jpeg',
+    wateringsPerWeek: 1,
+    fertilizerType: 'phosphorus',
+    heightInCm: 45,
+  },
+];
+
+describe('Product list', () => {
+  beforeEach(() => {
+    cy.intercept('GET', '**/api/v1/product', {
+      statusCode: 200,
+      body: products,
+    }).as('getProducts');
+  });
+
+  it('shows three products per row on desktop', () => {
+    cy.viewport(1280, 800);
+    cy.visit('/');
+    cy.wait('@getProducts');
+
+    cy.get('[data-cy="product-card"]')
+      .should('have.length', 3)
+      .then(($cards) => {
+        const tops = [...$cards].map(
+          (card) => card.getBoundingClientRect().top,
+        );
+        expect(new Set(tops).size).to.eq(1);
+      });
+  });
+
+  it('filters the list with the search bar', () => {
+    cy.visit('/');
+    cy.wait('@getProducts');
+
+    cy.get('[data-cy="search-bar"]').type('rosa');
+
+    cy.get('[data-cy="product-card"]').should('have.length', 1);
+    cy.contains('Rosa').should('be.visible');
+    cy.contains('Orquídea').should('not.exist');
+  });
+
+  it('shows the no-results state when nothing matches', () => {
+    cy.visit('/');
+    cy.wait('@getProducts');
+
+    cy.get('[data-cy="search-bar"]').type('tulipán');
+
+    cy.get('[data-cy="status-message"]').should('contain', 'Sin resultados');
+  });
+
+  it('navigates to the blank product detail', () => {
+    cy.visit('/');
+    cy.wait('@getProducts');
+
+    cy.get('[data-cy="product-card"]').first().click();
+
+    cy.url().should('include', '/products/');
+    cy.get('main').should('be.empty');
+  });
+
+  it('shows the error state when the API fails', () => {
+    cy.intercept('GET', '**/api/v1/product', {
+      statusCode: 500,
+      body: 'error',
+    }).as('getProductsFailure');
+    cy.visit('/');
+    cy.wait('@getProductsFailure');
+
+    cy.get('[data-cy="status-message"]').should('contain', 'Error al cargar');
+  });
+});
