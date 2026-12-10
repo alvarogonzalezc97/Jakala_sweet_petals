@@ -1,0 +1,54 @@
+.header {
+  box-sizing: border-box;
+  max-height: 4.125rem;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
+  padding: $spacing-2xs $spacing-3xs;
+  background-color: $color-neutral-100;
+  overflow: hidden;
+  
+
+  .header-logo-container{
+    grid-column: 1/7;
+    display: flex;
+    justify-content: flex-end;
+
+    .header-logo {
+      width: 50px;
+      height: 50px;
+    }
+  }
+    
+  .header-languages {
+    grid-column: 7 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: $spacing-3xs;
+
+    .header-language {
+      padding: $spacing-3xs $spacing-2xs;
+      border: 1px solid $color-neutral-400;
+      border-radius: $radius-2xs;
+      background-color: transparent;
+      color: $color-neutral-800;
+      font-family: $font-family-base;
+      font-size: 0.8em;
+      cursor: pointer;
+
+      &:hover,
+      &:focus-visible {
+        border-color: $color-accent-600;
+        color: $color-accent-600;
+      }
+
+      &-active,
+      &-active:hover,
+      &-active:focus-visible {
+        background-color: $color-accent-600;
+        border-color: $color-accent-600;
+        color: $color-neutral-200;
+      }
+    }
+  }
+}

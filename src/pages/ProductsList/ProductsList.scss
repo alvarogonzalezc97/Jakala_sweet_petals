@@ -1,0 +1,36 @@
+.products-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xl;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: $content-width;
+  margin: 0 auto;
+  padding: $spacing-2xl $spacing-s;
+
+  .products-list-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    .products-list-item {
+      display: flex;
+    }
+  }
+  
+  @media (min-width: 37.75rem) {
+    .products-list-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (min-width: 64rem) {
+    .products-list-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+

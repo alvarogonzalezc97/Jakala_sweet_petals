@@ -1,0 +1,27 @@
+.status-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-2xs;
+  padding: $spacing-2xl $spacing-xs;
+  text-align: center;
+
+  .status-message-title {
+    margin: 0;
+  }
+
+  .status-message-description {
+    margin: 0;
+    max-width: 32rem;
+    color: $color-neutral-800;
+  }
+
+  &.status-message-loading .status-message-title {
+    color: $color-neutral-800;
+    font-weight: 600;
+  }
+
+  &.status-message-error .status-message-title {
+    color: $color-error-300;
+  }
+}

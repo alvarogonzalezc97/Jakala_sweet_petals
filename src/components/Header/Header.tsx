@@ -1,0 +1,49 @@
+import { useTranslation } from 'react-i18next';
+import { setLocalStorage } from '../../storage/localStorage';
+import logo from '../../assets/logo.svg';
+import './Header.scss';
+
+const LANGUAGES: string[] = ['es', 'en'];
+
+export function Header() {
+  const { t, i18n } = useTranslation();
+
+  const changeLanguage = (language: string) => {
+    void i18n.changeLanguage(language);
+    setLocalStorage('i18n', language);
+  };
+
+  return (
+    <header className="header" aria-label={t('header.appLabel')}>
+      <div className="header-logo-container">
+        <img
+          className="header-logo"
+          src={logo}
+          alt="Dulces Pétalos"
+        />
+      </div>
+      <div
+        className="header-languages"
+        role="group"
+        aria-label={t('header.language')}
+      >
+        {LANGUAGES.map((language) => (
+          <button
+            key={language}
+            type="button"
+            className={`header-language${
+              i18n.language === language ? ' header-language-active' : ''
+            }`}
+            aria-label={t(
+              language === 'es' ? 'header.langEs' : 'header.langEn',
+            )}
+            aria-pressed={i18n.language === language}
+            onClick={() => changeLanguage(language)}
+          >
+            {language.toUpperCase()}
+          </button>
+        ))}
+      </div>
+    </header>
+  );
+}
