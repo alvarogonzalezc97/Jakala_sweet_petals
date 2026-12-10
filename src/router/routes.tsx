@@ -1,10 +1,12 @@
 import { Route, Routes } from 'react-router-dom';
-import { HomePage } from '../pages/home/home';
+import { ProductDetailPage } from '../pages/ProductDetail/ProductDetail';
+import { ProductsListPage } from '../pages/ProductsList/ProductsList';
 
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
+      <Route path="/" element={<ProductsListPage />} />
+      <Route path="/products/:id" element={<ProductDetailPage />} />
     </Routes>
   );
 }

@@ -1,2 +1,55 @@
-@use './styles/tokens';
-@use './styles/base';
+body {
+  margin: 0;
+  font-family: $font-family-base;
+  font-size: $font-size-body;
+  line-height: 1.5em;
+  background-color: $color-neutral-200;
+  color: $color-neutral-1000;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-family-heading;
+  color: $color-neutral-1000;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-weight: bold; 
+  font-size: 3rem;
+  line-height: 4.563rem;
+}
+
+h2 {
+  font-weight: bold; 
+  font-size: 2.5rem;
+  line-height: 3.75rem;
+}
+
+h3 {
+  font-weight: bold; 
+  font-size: 2.125rem;
+  line-height: 3.188rem;
+}
+
+h4 {
+  font-weight: bold; 
+  font-size: 1.75rem;
+  line-height: 2.625rem;
+}
+
+h5 {
+  font-weight: bold; 
+  font-size: 1.5rem;
+  line-height: 2.25rem;
+}
+
+h6 {
+  font-weight: 400; 
+  font-size: 1.25rem;
+  line-height: 1.875rem;
+}

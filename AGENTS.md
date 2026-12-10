@@ -65,7 +65,7 @@ Aplicación web frontend para mostrar el catálogo de productos de la florister�
 ## Prohibiciones
 
 - No editar `package-lock.json` a mano.
-- No poner secretos, tokens ni URLs privadas en código. La URL de la API va en variables de entorno.
+- No poner secretos, tokens ni URLs privadas en código. La URL de la API vive en `src/api/`, nunca en componentes ni en la interfaz.
 - No crear archivos nuevos fuera de lo pedido sin preguntar.
 - No añadir dependencias, frameworks o un paso de build sin justificar alternativa con código propio y sin preguntar.
 - No desactivar reglas de ESLint ni usar any para "salir del paso".
@@ -88,6 +88,7 @@ Aplicación web frontend para mostrar el catálogo de productos de la florister�
 - Commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
 - Mensaje breve en imperativo, en inglés técnico.
 - PRs con qué cambia, por qué, y cómo probarlo. Un tema por PR.
+- Commits en `main`: prohibido sin preguntar. Al terminar el trabajo, proponer rama (o PR) y esperar a la decisión del usuario.
 - Respuestas al usuario cortas, en español, código simple y legible.
 
 ## SDD (detalle en `specs/constitution.md`, `docs/SDD.md` y skill `sdd`)
