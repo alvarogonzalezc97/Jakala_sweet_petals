@@ -58,16 +58,7 @@ Todas son puras, sin DOM ni fetch, y se unit-testean directamente con `npm test`
 
 Dependencias inyectadas: `filterProducts` y `formatPrice` reciben todo por parámetro (lista, query, locale); no importan estado global ni i18n por su cuenta.
 
-## 3. Cómo se refleja en la interfaz
-
-- **Cabecera** (montada en `App`, visible en todas las rutas): logotipo centrado según Figma; a la derecha, botones ES/EN; el activo resaltado con el color de acento.
-- **Listado (`/`)**: título de sección + buscador debajo; rejilla de tarjetas con `gap` de 1.5rem, 3 columnas ≥64rem, 2 columnas ≥48rem, 1 columna por debajo (mobile-first), ancho máximo 75rem centrado.
-- **Tarjeta**: imagen con `border-radius` de la ficha, nombre (Nunito), nombre científico (muted) y precio en euros; al pasar el cursor, feedback visual; toda ella es un enlace a `/products/:id`.
-- **Estados**: misma zona que la rejilla, centrados, con mensaje grande + descripción; `loading` antes de resolver, `error` si falla, `empty` si la API devuelve 0, `no-results` si la búsqueda no coincide (con el texto buscado interpolado).
-- **Detalle (`/products/:id`)**: página en blanco (contenido vacío; la cabecera, por estar en `App`, sí se ve).
-- **Idioma**: al cambiar ES/EN, todos los textos visibles (incluidos estados y placeholder del buscador) cambian sin recargar; el filtrado activo sigue funcionando (RF-5 no depende del idioma: compara contra los campos de la API).
-
-## 4. Decisiones técnicas justificadas (con alternativa descartada)
+## 3. Decisiones técnicas justificadas (con alternativa descartada)
 
 1. **Estado del listado como unión `loading | success | error`** en lugar de tres booleanos: impide combinaciones inválidas (`loading: true, error: true`) y hace el render un `switch` exhaustivo. _Descartado: booleanos sueltos._
 2. **Un solo componente `status-message` con `variant`** para carga/error/vacío/sin resultados, en lugar de cuatro componentes: el marcado es idéntico salvo el texto; evita duplicación (regla de AGENTS). _Descartado: 4 componentes._
@@ -83,7 +74,7 @@ Dependencias inyectadas: `filterProducts` y `formatPrice` reciben todo por pará
 12. **Sin botón de reintento en el estado de error**: la spec RF-9 solo pide informar del error; añadirlo sería implementar fuera de spec (principio 2). _Descartado: botón «Reintentar»._
 13. **Selector de idioma dentro de `header.tsx`** y no como componente aparte: se usa una sola vez; se extraerá si se reutiliza. _Descartado: `language-switcher` propio ahora._
 
-## 5. Estrategia de tests (`npm test`)
+## 4. Estrategia de tests (`npm test`)
 
 Unitarias con Vitest + Testing Library (sin instalar paquetes nuevos):
 
@@ -102,7 +93,7 @@ Unitarias con Vitest + Testing Library (sin instalar paquetes nuevos):
 
 Puerta de salida obligatoria: `npm run lint`, `npm test`, `npm run build` en verde antes de dar cada tarea por hecha (principio 6).
 
-## 6. Cobertura de RF
+## 5. Cobertura de RF
 
 | RF                | Cubierto por                                               |
 | ----------------- | ---------------------------------------------------------- |

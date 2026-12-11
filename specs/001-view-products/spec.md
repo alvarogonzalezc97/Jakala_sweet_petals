@@ -79,8 +79,7 @@ tablet o móvil.
 - RNF-2: El listado es usable en escritorio, tablet y móvil (3, 2 y 1
   productos por fila respectivamente).
 - RNF-3: Las medidas del diseño se expresan con unidades relativas
-  (rem) para respetar la configuración de tipografía del usuario,
-  salvo bordes de 1px.
+  (rem) para respetar la configuración de tipografía del usuario.
 
 ## Casos límite
 
