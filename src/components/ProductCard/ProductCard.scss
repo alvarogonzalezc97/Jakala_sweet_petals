@@ -37,7 +37,8 @@
       height: 100%;
     }
 
-    .product-card-price, .product-card-go {
+    .product-card-price,
+    .product-card-go {
       position: absolute;
       bottom: $spacing-2xs;
       display: flex;

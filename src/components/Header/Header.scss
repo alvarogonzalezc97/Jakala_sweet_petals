@@ -7,9 +7,8 @@
   padding: $spacing-2xs $spacing-3xs;
   background-color: $color-neutral-100;
   overflow: hidden;
-  
 
-  .header-logo-container{
+  .header-logo-container {
     grid-column: 1/7;
     display: flex;
     justify-content: flex-end;
@@ -19,7 +18,7 @@
       height: 50px;
     }
   }
-    
+
   .header-languages {
     grid-column: 7 / -1;
     display: flex;

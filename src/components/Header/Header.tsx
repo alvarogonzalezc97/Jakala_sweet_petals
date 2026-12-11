@@ -16,11 +16,7 @@ export function Header() {
   return (
     <header className="header" aria-label={t('header.appLabel')}>
       <div className="header-logo-container">
-        <img
-          className="header-logo"
-          src={logo}
-          alt="Dulces Pétalos"
-        />
+        <img className="header-logo" src={logo} alt="Dulces Pétalos" />
       </div>
       <div
         className="header-languages"

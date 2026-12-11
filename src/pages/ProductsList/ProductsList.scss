@@ -20,17 +20,16 @@
       display: flex;
     }
   }
-  
+
   @media (min-width: 37.75rem) {
     .products-list-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
-  
+
   @media (min-width: 64rem) {
     .products-list-grid {
       grid-template-columns: repeat(3, 1fr);
     }
   }
 }
-
