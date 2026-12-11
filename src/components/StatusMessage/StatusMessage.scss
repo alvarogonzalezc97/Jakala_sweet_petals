@@ -16,12 +16,17 @@
     color: $color-neutral-800;
   }
 
-  &.status-message-loading .status-message-title {
+  &.status-message-muted .status-message-title {
     color: $color-neutral-800;
     font-weight: 600;
   }
 
   &.status-message-error .status-message-title {
     color: $color-error-300;
+  }
+
+  .status-message-action {
+    color: $color-accent-600;
+    font-weight: 600;
   }
 }

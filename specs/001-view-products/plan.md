@@ -61,7 +61,7 @@ Dependencias inyectadas: `filterProducts` y `formatPrice` reciben todo por pará
 ## 3. Decisiones técnicas justificadas (con alternativa descartada)
 
 1. **Estado del listado como unión `loading | success | error`** en lugar de tres booleanos: impide combinaciones inválidas (`loading: true, error: true`) y hace el render un `switch` exhaustivo. _Descartado: booleanos sueltos._
-2. **Un solo componente `status-message` con `variant`** para carga/error/vacío/sin resultados, en lugar de cuatro componentes: el marcado es idéntico salvo el texto; evita duplicación (regla de AGENTS). _Descartado: 4 componentes._
+2. **Un solo componente `status-message` con `variant`** para carga/error/vacío/sin resultados, en lugar de cuatro componentes: el marcado es idéntico salvo el texto; evita duplicación (regla de AGENTS). _Descartado: 4 componentes._ (Actualización 2026-12-11, pedido del usuario: la API `variant` con textos centralizados se sustituyó por props `title`/`description`/`action`/`tone` — ver plan 002, decisión 4. El criterio de «un solo componente» se mantiene.)
 3. **Filtrado en cliente** con funciones puras: son 8 productos y el backend no expone búsqueda (spec RF-5). _Descartado: petición de búsqueda al servidor._
 4. **`rem` en todo** (tipografía, espaciados, radios, breakpoints en `rem`: 48rem/64rem) salvo bordes de 1px, por RNF-3; `em` descartado por escalado acumulativo.
 5. **Mobile-first con `min-width`** en los breakpoints: una base de 1 columna que se amplía, en vez de plegar desde 3 con `max-width`. _Descartado: media queries `max-width`._

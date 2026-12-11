@@ -5,13 +5,14 @@ import './SearchBar.scss';
 interface SearchBarProps {
   value: string;
   onSearch: (query: string) => void;
+  className?: string;
 }
 
-export function SearchBar({ value, onSearch }: SearchBarProps) {
+export function SearchBar({ value, onSearch, className }: SearchBarProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="search-bar">
+    <div className={className ? `search-bar ${className}` : 'search-bar'}>
       <img className="search-bar-icon" src={searchIcon} alt="" />
       <input
         className="search-bar-input"

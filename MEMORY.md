@@ -10,7 +10,7 @@ Memoria del proyecto entre sesiones. Resume o elimina lo que ya no aporte.
 - **Nombre:** Jakala_sweet_petals
 - **Objetivo:** Mostrar el catálogo de productos de la floristería Dulces Pétalos.
 - **Stack:** React 19, TypeScript strict, SCSS, Vite, Vitest, Cypress, Prettier + ESLint, i18n, GitHub Actions.
-- **Estado:** v0.2 — issue #2 «View products» implementado en `feat/view-products` (listado + buscador + detalle en blanco), **sin commitear**; lint/unit/E2E/build en verde.
+- **Estado:** v0.3 — issue #3 «Product details» implementado en `feat/product-detail` (T1–T10, gate de 5 comandos en verde), **código sin commitear**; issue #2 ya fusionada y subida en `main`.
 - **Idiomas:** documentación en español, código y commits en inglés técnico.
 
 ## Decisiones tomadas
@@ -38,12 +38,23 @@ Memoria del proyecto entre sesiones. Resume o elimina lo que ya no aporte.
 - 2026-12-10: Búsqueda en cliente por `name` + `binomialName` sin mayúsculas ni acentos (8 productos, sin endpoint de búsqueda en el backend).
 - 2026-12-10: Tag «NUEVO» fuera de alcance (oculto en Figma y sin campo en la API); carrito, filtros, paginación y búsqueda en servidor también fuera.
 - 2026-12-10: i18n completo en esta fase: todos los textos (incluidos estados de carga/error/vacío) pasan por i18n, español por defecto; estados sin pantalla en Figma se estilizan con sus mismos recursos.
+- 2026-12-11: Issue #3 con SDD en `specs/002-product-detail/` (spec, plan y tasks aprobados fase a fase; T1–T9).
+- 2026-12-11: Fix aprobado en `ProductCard`: la flecha usaba la clave fantasma `productsList.viewDetail` (i18n devolvía la clave cruda); ahora `productCard.viewDetails` y el `aria-label` vive solo en la flecha.
+- 2026-12-11: `StatusMessage` a componente dumb (`title`/`description`/`action`/`tone`) — el registro central de variantes crecía con cada pantalla; cada pantalla pasa sus textos con `t()`.
+- 2026-12-11: `Breadcrumbs` recibe `items: {label, to?}[]` en vez del nombre — petición del usuario («¿y si hubiera 3?»): lista escalable a N niveles sin tocar el componente.
+- 2026-12-11: En `useProduct`, flag `cancelled` en el `useEffect` — `react-hooks/set-state-in-effect` prohíbe `setState` síncrono en efectos y además descarta respuestas de ids anteriores.
+- 2026-12-11: Errores de API en `src/api/errors.ts` (`ProductNotFoundError`); el hook solo usa `instanceof` (historial: el usuario rechazó la clase, pidió `Error` plano y la reintegró pidiendo estructura legible).
+- 2026-12-11: `src/api/` se mantiene plano; dividir en carpetas por entidad cuando aparezca una segunda entidad (carrito).
+- 2026-12-11: Revisión visual contra Figma con fixtures: `navigate_page` de devtools con `initScript` que mockea `window.fetch` antes de cargar (la API real da `ERR_CERT_DATE_INVALID` en local).
+- 2026-12-11: Cambio de criterio RF-9 (usuario, vía `/sdd/change`): el botón de carrito pasa de `disabled` a componente genérico **`Button`** habilitado con feedback de pulsación (`:hover`/`:active`); el texto lo da la pantalla con `t()` y `onClick` opcional quedará para la issue del carrito. Descartados `AddToCartButton`/`CartButton` (el usuario pidió `Button` genérico), la confirmación «Añadido ✓» y el i18n dentro (incompatible con la genéricidad).
 
 ## Contexto activo
 
-- **Issue #2 «View products»: implementado y validado** (2026-12-10) en la rama `feat/view-products`, **pendiente de commit** (proponer al usuario; nunca commitear a `main` sin preguntar).
-- Specs de la feature en `specs/001-view-products/`: `spec.md` = implementada, `plan.md` = aprobada, `tasks.md` = completado (T1–T10 con lint + 19 unit + 5 E2E + build en verde).
-- Residual sin commitear de antes: `AGENTS.md` (regla «no commitear a main sin preguntar» + regla de la URL de la API) y `.opencode/opencode.jsonc` (MCP `figma`) — incluirlos en el primer commit si el usuario lo aprueba.
-- Pendientes conocidos: revisar el aspecto contra Figma (logo del header es texto por ahora; `src/assets/` vacío — las imágenes de producto vienen de la API), y abrir issue para la página de detalle.
+- **Issue #3 «Product details»: implementado y validado** (2026-12-11) en la rama `feat/product-detail`, **pendiente de commit del código** (proponer al usuario; nunca commitear a `main` sin preguntar).
+- Specs en `specs/002-product-detail/`: `spec.md` aprobada, `plan.md` aprobado, `tasks.md` completado (T1–T10). Gate en verde: `lint` + `format:check` + 32 unit + `build` + 9 E2E.
+- Docs SDD de #3 ya commiteados y subidos (`b0b91bc`, `85bcd9b`, `99a6d37`); el código de T1–T10 sigue sin commitear.
+- Creados en #3: `src/api/errors.ts`, `fetchProduct`, `useProduct`, `Breadcrumbs`, `Button`, página `ProductDetail` completa (+ SCSS), `src/assets/chevron-right.svg`; refactor de `StatusMessage` a dumb; fix de `ProductCard`.
+- Figma: fichero `0KUVD5RkGxilKzpCfr5qJn`, nodo «Detail page» `274:121` (Desktop `274:61`, Mobile `274:2`); medidas clave: contenido 1200px, imagen 600×905 (escritorio) / full×250 (móvil) r32, título Nunito 48/72, precio 28/42, cuidados 14/21 pl-16, botón h44 acento píldora, fila ≥64rem.
+- Pendiente conocido: proponer commit `feat: … (#3)` en `feat/product-detail` y fusionar solo con aprobación.
 - CI en `.github/workflows/ci.yml` (jobs `quality` y `e2e`): validada en verde en `main` el 2026-12-09.
 - `styles/` tiene tokens Figma (colores/tipografías/espaciados en `rem`) y base; los mixins se crearán cuando haya uso real (constitución: nada de abstracciones sin uso).

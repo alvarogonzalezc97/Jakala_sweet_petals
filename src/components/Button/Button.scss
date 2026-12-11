@@ -1,0 +1,23 @@
+.button {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-2xs $spacing-xs;
+  border-radius: $radius-full;
+  color: $color-neutral-100;
+  background-color: $color-accent-600;
+  border: none;
+  cursor: pointer;
+  font-family: $font-family-base;
+  font-size: 0.875rem;
+  line-height: 1.3125rem;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}

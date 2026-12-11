@@ -1,0 +1,33 @@
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  color: $color-neutral-800;
+
+  .breadcrumbs-list {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    gap: $spacing-3xs;
+
+    .breadcrumbs-item {
+      display: flex;
+      align-items: center;
+      gap: $spacing-3xs;
+
+      & + .breadcrumbs-item::before {
+        content: '';
+        width: 1.5em;
+        height: 1.5em;
+        background: url('../../assets/chevron-right.svg') center / contain
+          no-repeat;
+      }
+
+      .breadcrumbs-link {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+  }
+}

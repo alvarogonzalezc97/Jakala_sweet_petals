@@ -1,48 +1,41 @@
-import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import './StatusMessage.scss';
 
-type StatusVariant = 'loading' | 'error' | 'empty' | 'no-results';
-
-interface StatusMessageContent {
-  title: string;
-  description?: string;
-}
+type StatusTone = 'default' | 'muted' | 'error';
 
 interface StatusMessageProps {
-  variant: StatusVariant;
-  query?: string;
+  title: string;
+  description?: string;
+  action?: { label: string; to: string };
+  tone?: StatusTone;
+  className?: string;
 }
 
-export function StatusMessage({ variant, query = '' }: StatusMessageProps) {
-  const { t } = useTranslation();
-
-  const messages: Record<StatusVariant, StatusMessageContent> = {
-    loading: { title: t('states.loading') },
-    error: {
-      title: t('states.error.title'),
-      description: t('states.error.description'),
-    },
-    empty: {
-      title: t('states.empty.title'),
-      description: t('states.empty.description'),
-    },
-    'no-results': {
-      title: t('states.noResults.title'),
-      description: t('states.noResults.description', { query }),
-    },
-  };
-
-  const message = messages[variant];
-
+export function StatusMessage({
+  title,
+  description,
+  action,
+  tone = 'default',
+  className,
+}: StatusMessageProps) {
   return (
     <div
-      className={`status-message status-message-${variant}`}
+      className={
+        className
+          ? `status-message status-message-${tone} ${className}`
+          : `status-message status-message-${tone}`
+      }
       data-cy="status-message"
-      role={variant === 'error' ? 'alert' : 'status'}
+      role={tone === 'error' ? 'alert' : 'status'}
     >
-      <h2 className="status-message-title">{message.title}</h2>
-      {message.description !== undefined && (
-        <p className="status-message-description">{message.description}</p>
+      <h2 className="status-message-title">{title}</h2>
+      {description !== undefined && (
+        <p className="status-message-description">{description}</p>
+      )}
+      {action !== undefined && (
+        <Link className="status-message-action" to={action.to}>
+          {action.label}
+        </Link>
       )}
     </div>
   );

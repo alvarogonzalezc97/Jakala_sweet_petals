@@ -1,27 +1,20 @@
 import { useEffect, useState } from 'react';
 import { fetchProducts } from '../api/products';
 import type { Product } from '../api/types';
+import type { State } from '../types/state';
 
-export type ProductsStatus = 'loading' | 'success' | 'error';
-
-interface ProductsState {
-  status: ProductsStatus;
-  products: Product[];
-}
-
-export function useProducts(): ProductsState {
-  const [state, setState] = useState<ProductsState>({
+export function useProducts(): State<Product[]> {
+  const [state, setState] = useState<State<Product[]>>({
     status: 'loading',
-    products: [],
   });
 
   useEffect(() => {
     async function loadProducts() {
       try {
         const products = await fetchProducts();
-        setState({ status: 'success', products });
+        setState({ status: 'success', data: products });
       } catch {
-        setState({ status: 'error', products: [] });
+        setState({ status: 'error' });
       }
     }
 

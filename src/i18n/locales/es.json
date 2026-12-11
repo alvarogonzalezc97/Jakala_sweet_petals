@@ -1,7 +1,6 @@
 {
   "app": {
-    "title": "Dulces Pétalos",
-    "tagline": "Catálogo de productos"
+    "title": "Dulces Pétalos"
   },
   "productsList": {
     "searchPlaceholder": "Busca en nuestra tienda",
@@ -9,6 +8,17 @@
   },
   "productCard": {
     "viewDetails": "Ver detalle de {{name}}"
+  },
+  "productDetail": {
+    "breadcrumbHome": "Inicio",
+    "watering_one": "· Regar {{count}} vez por semana",
+    "watering_other": "· Regar {{count}} veces por semana",
+    "fertilizer": "· Fertilizar con {{type}}",
+    "fertilizerTypes": {
+      "nitrogen": "nitrógeno",
+      "phosphorus": "fósforo"
+    },
+    "addCart": "Añadir al carrito"
   },
   "states": {
     "loading": "Cargando productos…",
@@ -23,11 +33,27 @@
     "noResults": {
       "title": "Sin resultados",
       "description": "No hay productos que coincidan con «{{query}}»."
+    },
+    "productLoading": "Cargando producto…",
+    "productError": {
+      "title": "Error al cargar",
+      "description": "No se pudo cargar el producto. Inténtalo de nuevo más tarde."
+    },
+    "notFound": {
+      "title": "Producto no encontrado",
+      "description": "El producto que buscas no existe o ya no está disponible.",
+      "action": "Volver al inicio"
     }
+  },
+  "breadcrumbs": {
+    "appLabel": "Migas de pan"
   },
   "header": {
     "language": "Idioma",
-    "langEs": "Español",
-    "langEn": "English"
+    "languages": {
+      "es": "Español",
+      "en": "English"
+    },
+    "appLabel": "Dulces Pétalos"
   }
 }

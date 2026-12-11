@@ -1,4 +1,5 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ProductCard } from '../../components/ProductCard/ProductCard';
 import { SearchBar } from '../../components/SearchBar/SearchBar';
 import { StatusMessage } from '../../components/StatusMessage/StatusMessage';
@@ -7,26 +8,41 @@ import { filterProducts } from './ProductList.logic';
 import './ProductsList.scss';
 
 export function ProductsListPage() {
-  const { status, products } = useProducts();
+  const { t } = useTranslation();
+  const state = useProducts();
   const [query, setQuery] = useState<string>('');
 
-  const visibleProducts = useMemo(
-    () => filterProducts(products, query),
-    [products, query],
-  );
-
   function renderContent(): ReactNode {
-    if (status === 'loading') {
-      return <StatusMessage variant="loading" />;
+    if (state.status === 'loading') {
+      return <StatusMessage tone="muted" title={t('states.loading')} />;
     }
-    if (status === 'error') {
-      return <StatusMessage variant="error" />;
+    if (state.status === 'error') {
+      return (
+        <StatusMessage
+          tone="error"
+          title={t('states.error.title')}
+          description={t('states.error.description')}
+        />
+      );
     }
-    if (products.length === 0) {
-      return <StatusMessage variant="empty" />;
+    if (state.data.length === 0) {
+      return (
+        <StatusMessage
+          title={t('states.empty.title')}
+          description={t('states.empty.description')}
+        />
+      );
     }
+
+    const visibleProducts = filterProducts(state.data, query);
+
     if (visibleProducts.length === 0) {
-      return <StatusMessage variant="no-results" query={query} />;
+      return (
+        <StatusMessage
+          title={t('states.noResults.title')}
+          description={t('states.noResults.description', { query })}
+        />
+      );
     }
 
     return (

@@ -47,7 +47,7 @@ describe('ProductCard', () => {
     renderCard();
 
     const link = screen.getByRole('link', {
-      name: 'productsList.viewDetail',
+      name: 'Ver detalle de Orquídea',
     });
     expect(link).toBeInTheDocument();
     expect(link).toHaveAttribute('href', `/products/${product.id}`);

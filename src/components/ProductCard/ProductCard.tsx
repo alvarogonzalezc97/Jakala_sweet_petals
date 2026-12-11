@@ -7,16 +7,16 @@ import './productCard.scss';
 
 interface ProductCardProps {
   product: Product;
+  className?: string;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, className }: ProductCardProps) {
   const { t, i18n } = useTranslation();
 
   return (
     <div
-      className="product-card"
+      className={className ? `product-card ${className}` : 'product-card'}
       data-cy="product-card"
-      aria-label={t('productCard.viewDetails', { name: product.name })}
     >
       <div className="product-card-heading">
         <h4 className="product-card-name">{product.name}</h4>
@@ -35,7 +35,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <Link
           className="product-card-go"
           to={`/products/${product.id}`}
-          aria-label={t('productsList.viewDetail', { name: product.name })}
+          aria-label={t('productCard.viewDetails', { name: product.name })}
         >
           <img src={arrowIcon} alt="" />
         </Link>

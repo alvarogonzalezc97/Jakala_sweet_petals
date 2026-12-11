@@ -1,7 +1,6 @@
 {
   "app": {
-    "title": "Dulces Pétalos",
-    "tagline": "Product catalogue"
+    "title": "Dulces Pétalos"
   },
   "productsList": {
     "searchPlaceholder": "Search our shop",
@@ -9,6 +8,17 @@
   },
   "productCard": {
     "viewDetails": "View details of {{name}}"
+  },
+  "productDetail": {
+    "breadcrumbHome": "Home",
+    "watering_one": "· Water {{count}} time per week",
+    "watering_other": "· Water {{count}} times per week",
+    "fertilizer": "· Fertilize with {{type}}",
+    "fertilizerTypes": {
+      "nitrogen": "nitrogen",
+      "phosphorus": "phosphorus"
+    },
+    "addCart": "Add to cart"
   },
   "states": {
     "loading": "Loading products…",
@@ -23,11 +33,27 @@
     "noResults": {
       "title": "No results",
       "description": "No products match “{{query}}”."
+    },
+    "productLoading": "Loading product…",
+    "productError": {
+      "title": "Something went wrong",
+      "description": "The product could not be loaded. Please try again later."
+    },
+    "notFound": {
+      "title": "Product not found",
+      "description": "This product does not exist or is no longer available.",
+      "action": "Back to home"
     }
+  },
+  "breadcrumbs": {
+    "appLabel": "Breadcrumbs"
   },
   "header": {
     "language": "Language",
-    "langEs": "Español",
-    "langEn": "English"
+    "languages": {
+      "es": "Español",
+      "en": "English"
+    },
+    "appLabel": "Sweet Petals"
   }
 }

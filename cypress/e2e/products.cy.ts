@@ -74,14 +74,20 @@ describe('Product list', () => {
     cy.get('[data-cy="status-message"]').should('contain', 'Sin resultados');
   });
 
-  it('navigates to the blank product detail', () => {
+  it('navigates to the product detail', () => {
+    cy.intercept('GET', '**/api/v1/product/*', {
+      statusCode: 200,
+      body: products[0],
+    }).as('getProduct');
+
     cy.visit('/');
     cy.wait('@getProducts');
 
-    cy.get('[data-cy="product-card"]').first().click();
+    cy.get('.product-card-go').first().click();
+    cy.wait('@getProduct');
 
-    cy.url().should('include', '/products/');
-    cy.get('main').should('be.empty');
+    cy.url().should('include', '/products/1');
+    cy.get('main h1').should('have.text', 'Orquídea');
   });
 
   it('shows the error state when the API fails', () => {

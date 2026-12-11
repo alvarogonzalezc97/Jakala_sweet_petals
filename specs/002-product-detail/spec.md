@@ -59,8 +59,9 @@ un producto concreto, desde escritorio, tablet o móvil.
 - RF-8: EL SISTEMA presenta el precio formateado como importe en
   euros, igual que en el listado.
 - RF-9: EL SISTEMA muestra el botón «Añadir al carrito» del diseño;
-  EL BOTÓN NO REALIZA NINGUNA ACCIÓN (el carrito está fuera de
-  alcance).
+  EL BOTÓN ESTÁ ACTIVO Y, AL PULSARLO, MUESTRA UN FEEDBACK VISUAL
+  DE PULSACIÓN SIN REALIZAR NINGUNA ACCIÓN FUNCIONAL (el carrito
+  está fuera de alcance).
 - RF-10: EL SISTEMA presenta todos los textos de la pantalla —
   incluidos breadcrumbs, estados y cuidados — mediante i18n, con el
   español como idioma por defecto y cambio de idioma al instante.
@@ -94,6 +95,8 @@ un producto concreto, desde escritorio, tablet o móvil.
   solapa.
 - Cambio de idioma en la ficha → todos los textos visibles cambian
   sin recargar.
+- Botón «Añadir al carrito» pulsado → solo feedback visual de
+  pulsación; sin carrito, sin navegación y sin cambio de estado.
 - Riego con cantidad 1 y con cantidad mayor → textos distintos
   (singular/plural).
 - Recarga directa de la URL del detalle → la página se carga por sí
@@ -101,7 +104,8 @@ un producto concreto, desde escritorio, tablet o móvil.
 
 ## Fuera de alcance
 
-- Carrito de la compra (el botón se pinta pero no actúa).
+- Carrito de la compra (el botón se pinta y responde al pulso con
+  feedback visual, pero no actúa).
 - Navegación previo/siguiente entre productos del catálogo.
 - Tag «NUEVO» (oculto en el diseño y sin campo en la API que lo
   active).
@@ -118,7 +122,8 @@ un producto concreto, desde escritorio, tablet o móvil.
 - AC-4: Todos los textos de interfaz pasan por i18n (es por defecto)
   y el selector de cabecera cambia el idioma al instante, incluidos
   los cuidados del producto.
-- AC-5: El botón «Añadir al carrito» es visible según el diseño y
-  no realiza ninguna acción.
+- AC-5: El botón «Añadir al carrito» es visible, está activo y
+  responde al pulso con feedback visual, y no realiza ninguna
+  acción.
 - AC-6: `npm run lint`, `npm test` y `npm run build` pasan en
   verde.
