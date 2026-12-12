@@ -5,7 +5,7 @@ import es from './locales/es.json';
 import { LANGUAGES } from './languages';
 import { getLocalStorage } from '../storage/localStorage';
 
-const savedLanguage = getLocalStorage('i18n') || 'es'
+const savedLanguage = getLocalStorage('i18n') || 'es';
 
 i18n.use(initReactI18next).init({
   resources: {
