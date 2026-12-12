@@ -118,6 +118,16 @@ docker compose down
 
 This project uses Vitest for unit testing, Cypress for e2e testing and Storybook to develop and document the components in isolation.
 
+### Prerequisites
+
+Unit tests run on their own, but the e2e tests (Cypress) need the development
+server running on http://localhost:5173. Start it in a terminal and leave it
+running:
+
+npm run dev
+
+Then run the tests from a second terminal.
+
 ### Run tests
 
 To run all the tests

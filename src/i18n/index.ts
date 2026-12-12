@@ -3,6 +3,9 @@ import { initReactI18next } from 'react-i18next';
 import en from './locales/en.json';
 import es from './locales/es.json';
 import { LANGUAGES } from './languages';
+import { getLocalStorage } from '../storage/localStorage';
+
+const savedLanguage = getLocalStorage('i18n') || 'es'
 
 i18n.use(initReactI18next).init({
   resources: {
@@ -10,8 +13,8 @@ i18n.use(initReactI18next).init({
     en: { translation: en },
   },
   supportedLngs: LANGUAGES,
-  lng: 'es',
-  fallbackLng: 'es',
+  lng: savedLanguage,
+  fallbackLng: savedLanguage,
   interpolation: { escapeValue: false },
 });
 
