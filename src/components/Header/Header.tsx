@@ -36,7 +36,6 @@ export function Header({ className }: HeaderProps) {
             className={`header-language${
               i18n.language === language ? ' header-language-active' : ''
             }`}
-            aria-label={t(`header.languages.${language}`)}
             aria-pressed={i18n.language === language}
             onClick={() => changeLanguage(language)}
           >

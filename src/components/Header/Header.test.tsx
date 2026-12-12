@@ -14,8 +14,8 @@ describe('Header', () => {
     render(<Header />);
 
     expect(screen.getByAltText('Dulces Pétalos')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Español' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'English' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'ES' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'EN' })).toBeInTheDocument();
   });
 
   it('switches the interface language when pressing EN', async () => {
@@ -28,7 +28,7 @@ describe('Header', () => {
 
     expect(screen.getByText('Busca en nuestra tienda')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'English' }));
+    fireEvent.click(screen.getByRole('button', { name: 'EN' }));
 
     expect(await screen.findByText('Search our shop')).toBeInTheDocument();
 
