@@ -5,22 +5,17 @@
   box-sizing: border-box;
   width: 100%;
   max-width: $content-width;
-  // max-height: 61.063rem;
   margin: 0 auto;
   padding: $spacing-xl $spacing-xs $spacing-xs $spacing-xs;
-  // height: 54.85rem;
 
   .product-detail-layout {
     display: flex;
     flex-direction: column;
     gap: $spacing-l;
-    // width: 100%;
 
     .product-detail-image {
       display: block;
       width: 100%;
-      // height: 100%;
-      // max-height: 15.625rem;
       border-radius: $radius-m;
       aspect-ratio: 4 / 3;
     }
@@ -30,7 +25,6 @@
       flex-direction: column;
       align-items: flex-start;
       gap: $spacing-s;
-      // width: 100%;
     }
 
     .product-detail-heading {
@@ -75,11 +69,6 @@
       align-items: flex-start;
 
       .product-detail-image {
-        // display: block;
-        // max-width: 37.5rem;
-        // max-height: 46rem;
-        // width: 100%;
-        // height: 100%;
         min-width: 0;
         flex: 0 1 37.5rem;
         aspect-ratio: 2 / 3;

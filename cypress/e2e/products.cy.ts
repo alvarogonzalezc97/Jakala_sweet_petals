@@ -122,4 +122,26 @@ describe('Product list', () => {
 
     cy.get('[data-cy="status-message"]').should('contain', 'Error al cargar');
   });
+
+  it('redirects unknown URLs to the product list', () => {
+    cy.visit('/no-such-page');
+    cy.wait('@getProducts');
+
+    cy.location('pathname').should('eq', '/');
+    cy.get('[data-cy="product-card"]').should('have.length', 5);
+  });
+
+  it('updates the document language and title when switching to EN', () => {
+    cy.visit('/');
+    cy.wait('@getProducts');
+
+    cy.title().should('eq', 'Dulces Pétalos');
+    cy.get('html').should('have.attr', 'lang', 'es');
+
+    cy.contains('button', 'EN').click();
+
+    cy.get('html').should('have.attr', 'lang', 'en');
+    cy.contains('button', 'ES').click();
+    cy.get('html').should('have.attr', 'lang', 'es');
+  });
 });

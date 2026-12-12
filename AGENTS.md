@@ -33,11 +33,11 @@ Aplicación web frontend para mostrar el catálogo de productos de la florister�
   - `App.tsx`, `main.tsx` e `index.scss` arranque de la aplicación.
 - `cypress/` tests E2E.
 - `public/` archivos estáticos.
-- `docs/` documentación del proyecto.
 - `AGENTS.md` reglas del agente.
 - `MEMORY.md` memoria del proyecto.
 - `.opencode/commands/` familia `/sdd/*` (9 en `sdd/`: constitution, spec, clarify, plan, tasks, implement, validate, change, status).
-- `.opencode/skills/` skills `sdd`, `publicar-git`, `nextjs-patterns`, `tailwind-estilos`, `actualizar-memoria`.
+- `.opencode/skills/` skills `sdd` y `actualizar-memoria`.
+- `.storybook/` configuración de Storybook.
 - `specs/` constitución + `spec.md`, `plan.md`, `tasks.md` por feature.
 
 ## Convenciones de código

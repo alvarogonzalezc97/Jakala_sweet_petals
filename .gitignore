@@ -10,6 +10,7 @@ storybook-static/
 # Env & secrets
 .env
 .env.*
+!.env.example
 
 # Vite
 *.local
