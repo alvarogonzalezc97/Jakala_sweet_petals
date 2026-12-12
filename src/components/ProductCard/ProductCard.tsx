@@ -3,7 +3,7 @@ import type { Product } from '../../api/types';
 import { formatPrice } from '../../utils/formatPrice';
 import arrowIcon from '../../assets/arrow-up-right.svg';
 import { Link } from 'react-router-dom';
-import './productCard.scss';
+import './ProductCard.scss';
 
 interface ProductCardProps {
   product: Product;

@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { setLocalStorage } from '../../storage/localStorage';
 import logo from '../../assets/logo.svg';
-import './Header.scss';
 import { LANGUAGES } from '../../i18n/languages';
+import './Header.scss';
 
 interface HeaderProps {
   className?: string;

@@ -29,7 +29,32 @@ const products = [
     fertilizerType: 'phosphorus',
     heightInCm: 45,
   },
+  {
+    id: '4',
+    name: 'Petunia',
+    binomialName: 'Petunia axillaris',
+    price: 5.45,
+    imgUrl: 'https://example.com/Petunia.jpeg',
+    wateringsPerWeek: 1,
+    fertilizerType: 'phosphorus',
+    heightInCm: 25,
+  },
+  {
+    id: '5',
+    name: 'Aloe',
+    binomialName: 'Aloe vera',
+    price: 3.25,
+    imgUrl: 'https://example.com/Aloe.jpeg',
+    wateringsPerWeek: 1,
+    fertilizerType: 'phosphorus',
+    heightInCm: 15,
+  },
 ];
+
+function countRows($cards: JQuery<HTMLElement>): number {
+  const tops = [...$cards].map((card) => card.getBoundingClientRect().top);
+  return new Set(tops).size;
+}
 
 describe('Product list', () => {
   beforeEach(() => {
@@ -45,12 +70,9 @@ describe('Product list', () => {
     cy.wait('@getProducts');
 
     cy.get('[data-cy="product-card"]')
-      .should('have.length', 3)
-      .then(($cards) => {
-        const tops = [...$cards].map(
-          (card) => card.getBoundingClientRect().top,
-        );
-        expect(new Set(tops).size).to.eq(1);
+      .should('have.length', 5)
+      .should(($cards) => {
+        expect(countRows($cards)).to.eq(2);
       });
   });
 
