@@ -27,6 +27,11 @@
       .breadcrumbs-link {
         color: inherit;
         text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+          color: $color-accent-600;
+        }
       }
     }
   }

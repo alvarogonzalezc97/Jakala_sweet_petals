@@ -60,6 +60,19 @@
       padding: 0 $spacing-2xs;
       background-color: $color-neutral-100;
 
+      &:hover {
+        transform: scale(0.98);
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
+
+      &:focus-visible {
+        outline: $stroke-l solid $color-accent-600;
+        outline-offset: $stroke-xl;
+      }
+
       img {
         display: block;
       }

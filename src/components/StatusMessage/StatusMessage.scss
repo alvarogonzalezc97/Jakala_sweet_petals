@@ -28,5 +28,10 @@
   .status-message-action {
     color: $color-accent-600;
     font-weight: 600;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-neutral-1000;
+    }
   }
 }
