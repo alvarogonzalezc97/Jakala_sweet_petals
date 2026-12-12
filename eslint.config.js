@@ -7,7 +7,13 @@ import tseslint from 'typescript-eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
-  globalIgnores(['dist', 'coverage', 'cypress/videos', 'cypress/screenshots']),
+  globalIgnores([
+    'dist',
+    'coverage',
+    'cypress/videos',
+    'cypress/screenshots',
+    'storybook-static',
+  ]),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

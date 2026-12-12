@@ -1,5 +1,4 @@
 import preview from '../../../.storybook/preview';
-
 import { StatusMessage } from './StatusMessage';
 
 const meta = preview.meta({

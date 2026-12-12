@@ -1,7 +1,7 @@
 import preview from '../../../.storybook/preview';
 import { fn } from 'storybook/test';
-
 import { SearchBar } from './SearchBar';
+import { useArgs } from 'storybook/internal/preview-api';
 
 const meta = preview.meta({
   component: SearchBar,
@@ -9,16 +9,23 @@ const meta = preview.meta({
   parameters: { layout: 'centered' },
 });
 
-export const Empty = meta.story({
+export const Default = meta.story({
   args: {
     value: '',
     onSearch: fn(),
   },
-});
+  render: function Render(args) {
+    const [{ value }, updateArgs] = useArgs();
 
-export const Filled = meta.story({
-  args: {
-    value: 'orquídea',
-    onSearch: fn(),
+    return (
+      <SearchBar
+        {...args}
+        value={value}
+        onSearch={(newValue) => {
+          updateArgs({ value: newValue });
+          args.onSearch(newValue);
+        }}
+      />
+    );
   },
 });
