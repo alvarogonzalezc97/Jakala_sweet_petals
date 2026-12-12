@@ -1,7 +1,11 @@
 import type { Product } from './types';
 import { ProductNotFoundError } from './errors';
 
-const API_BASE_URL = 'https://dulces-petalos.jakala.es';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+if (!API_BASE_URL) {
+  throw new Error('Missing VITE_API_BASE_URL: create a .env file (see README)');
+}
 const PRODUCTS_PATH = '/api/v1/product';
 
 export async function fetchProducts(): Promise<Product[]> {

@@ -1,0 +1,11 @@
+node_modules
+dist
+storybook-static
+coverage
+.git
+.github
+.opencode
+.env
+.env.*
+cypress/videos
+cypress/screenshots

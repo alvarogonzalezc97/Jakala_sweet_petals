@@ -27,7 +27,7 @@ describe('fetchProduct', () => {
     await fetchProduct('1');
 
     expect(fetchMock).toHaveBeenCalledWith(
-      'https://dulces-petalos.jakala.es/api/v1/product/1',
+      expect.stringContaining('/api/v1/product/1'),
     );
   });
 

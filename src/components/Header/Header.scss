@@ -9,9 +9,9 @@
   overflow: hidden;
 
   .header-logo-container {
-    grid-column: 1/7;
+    grid-column: 6/8;
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
 
     .header-logo {
       width: 50px;
@@ -20,7 +20,7 @@
   }
 
   .header-languages {
-    grid-column: 7 / -1;
+    grid-column: 8 / -1;
     display: flex;
     justify-content: flex-end;
     gap: $spacing-3xs;
