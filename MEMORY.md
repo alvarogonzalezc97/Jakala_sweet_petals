@@ -9,8 +9,8 @@ Memoria del proyecto entre sesiones. Resume o elimina lo que ya no aporte.
 
 - **Nombre:** Jakala_sweet_petals
 - **Objetivo:** Mostrar el catálogo de productos de la floristería Dulces Pétalos.
-- **Stack:** React 19, TypeScript strict, SCSS, Vite, Vitest, Cypress, Prettier + ESLint, i18n, GitHub Actions.
-- **Estado:** v0.3 — issue #3 «Product details» implementado en `feat/product-detail` (T1–T10, gate de 5 comandos en verde), **código sin commitear**; issue #2 ya fusionada y subida en `main`.
+- **Stack:** React 19, TypeScript strict, SCSS, Vite, Vitest, Cypress, Storybook 11, Prettier + ESLint, i18n, GitHub Actions.
+- **Estado:** v0.4 — issues #2 y #3 completadas (#3 en `4d30637`); issue #4 «Storybook» implementada en `feat/storybook` (sin merge); gate completo en verde.
 - **Idiomas:** documentación en español, código y commits en inglés técnico.
 
 ## Decisiones tomadas
@@ -47,14 +47,19 @@ Memoria del proyecto entre sesiones. Resume o elimina lo que ya no aporte.
 - 2026-12-11: `src/api/` se mantiene plano; dividir en carpetas por entidad cuando aparezca una segunda entidad (carrito).
 - 2026-12-11: Revisión visual contra Figma con fixtures: `navigate_page` de devtools con `initScript` que mockea `window.fetch` antes de cargar (la API real da `ERR_CERT_DATE_INVALID` en local).
 - 2026-12-11: Cambio de criterio RF-9 (usuario, vía `/sdd/change`): el botón de carrito pasa de `disabled` a componente genérico **`Button`** habilitado con feedback de pulsación (`:hover`/`:active`); el texto lo da la pantalla con `t()` y `onClick` opcional quedará para la issue del carrito. Descartados `AddToCartButton`/`CartButton` (el usuario pidió `Button` genérico), la confirmación «Añadido ✓» y el i18n dentro (incompatible con la genéricidad).
+- 2026-12-12: Issue #4 «Storybook» **sin SDD completo** — es tooling sin criterio de producto (constitución, principio 3: no es feature real); mini-plan de una pantalla aprobado en chat. Storybook 11.0.5 + `@storybook/react-vite` + addons `docs` y `a11y`; 6 stories CSF4 (`preview.meta`/`meta.story`) colgados de cada componente; scripts `storybook` (:6006) y `build-storybook` sin tocar `build` ni `test`.
+- 2026-12-12: `build-storybook` **fuera del CI** por ahora (decisión del usuario: solo compila stories, no tira tests); añadirlo más adelante si los stories se rompen sin que nadie lo note.
+- 2026-12-12: `definePreview` de `@storybook/react-vite` exige `addons: []`; sin esa propiedad el genérico `Addons` colapsa a `never` y revientan `meta`/`story`/decoradores con errores masivos de tipos (lección: `never`/`undefined` por todas partes en `tsc` → falta un genérico requerido).
+- 2026-12-12: Fix de #3 commiteado aparte (`chore: pre-storybook fixes`, `281e35d`): case exacto del import `ProductCard.scss` (rompía el build en CI Linux), orden de imports y +2 productos en fixture E2E (decisión del usuario: se quedan).
+- 2026-12-12: Los props `className` opcionales de Header/ProductCard/SearchBar/StatusMessage/Breadcrumbs se quedan pese a no usarse en ningún sitio (decisión del usuario: los deja por ahora).
 
 ## Contexto activo
 
-- **Issue #3 «Product details»: implementado y validado** (2026-12-11) en la rama `feat/product-detail`, **pendiente de commit del código** (proponer al usuario; nunca commitear a `main` sin preguntar).
-- Specs en `specs/002-product-detail/`: `spec.md` aprobada, `plan.md` aprobado, `tasks.md` completado (T1–T10). Gate en verde: `lint` + `format:check` + 32 unit + `build` + 9 E2E.
-- Docs SDD de #3 ya commiteados y subidos (`b0b91bc`, `85bcd9b`, `99a6d37`); el código de T1–T10 sigue sin commitear.
-- Creados en #3: `src/api/errors.ts`, `fetchProduct`, `useProduct`, `Breadcrumbs`, `Button`, página `ProductDetail` completa (+ SCSS), `src/assets/chevron-right.svg`; refactor de `StatusMessage` a dumb; fix de `ProductCard`.
+- **Issue #4 «Storybook»: implementada en `feat/storybook`** (2026-12-12): `.storybook/main.ts` + `preview.tsx` (importa `src/i18n`, `index.scss` y `MemoryRouter` global), 6 stories en `src/components/*/*.stories.tsx`, deps `storybook`/`@storybook/react-vite`/`@storybook/addon-docs`/`@storybook/addon-a11y` 11.0.5, scripts nuevos, `storybook-static/` en `.gitignore`.
+- Gate en verde: `lint` + `format:check` + 32 unit + `build` + 9 E2E + `build-storybook` + `tsc --noEmit` (línea base y final a 0 errores).
+- Commits en `feat/storybook` (**sin merge, sin PR**): `281e35d` (`chore: pre-storybook fixes (#3)`) y `feat: add storybook and component stories (#4)`; rama subida a origin.
+- Issue #3 cerrada: código en `4d30637`; specs en `specs/002-product-detail/` (T1–T10). Pendiente conocido: fusionar a `main` solo con aprobación.
 - Figma: fichero `0KUVD5RkGxilKzpCfr5qJn`, nodo «Detail page» `274:121` (Desktop `274:61`, Mobile `274:2`); medidas clave: contenido 1200px, imagen 600×905 (escritorio) / full×250 (móvil) r32, título Nunito 48/72, precio 28/42, cuidados 14/21 pl-16, botón h44 acento píldora, fila ≥64rem.
-- Pendiente conocido: proponer commit `feat: … (#3)` en `feat/product-detail` y fusionar solo con aprobación.
-- CI en `.github/workflows/ci.yml` (jobs `quality` y `e2e`): validada en verde en `main` el 2026-12-09.
+- Dev: `npm run dev` en :5173 (lo usa el E2E), `npm run storybook` en :6006; la API real no es accesible en local (`ERR_CERT_DATE_INVALID`) → tests con fixtures e intercepts.
+- CI en `.github/workflows/ci.yml` (jobs `quality` y `e2e`): validada en verde en `main` el 2026-12-09; sin cambios pendientes.
 - `styles/` tiene tokens Figma (colores/tipografías/espaciados en `rem`) y base; los mixins se crearán cuando haya uso real (constitución: nada de abstracciones sin uso).

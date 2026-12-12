@@ -4,6 +4,7 @@ node_modules/
 # Builds
 dist/
 coverage/
+storybook-static/
 *.tsbuildinfo
 
 # Env & secrets
